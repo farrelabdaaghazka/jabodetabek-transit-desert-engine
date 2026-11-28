@@ -1,0 +1,14 @@
+data/raw/*
+data/processed/*
+*.pbf
+*.tif
+*.tiff
+*.parquet
+*.gpkg
+.env
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+dbt_transit/target/
+dbt_transit/dbt_packages/
+dbt_transit/logs/
