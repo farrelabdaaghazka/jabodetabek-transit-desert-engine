@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: mart_transit_stops_unified
+    description: "Gabungan titik henti formal (rel & TransJakarta), OSM informal, dan angkot manual yang sudah di-clip ke batas Tangsel + buffer 3 km."
+    columns:
+      - name: stop_uid
+        data_tests:
+          - unique
+          - not_null
+      - name: network_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  ["formal_rail", "formal_bus", "osm_informal", "manual_feeder"]
+      - name: geom_32748
+        data_tests:
+          - not_null
+
+  - name: mart_h3_transit_desert
+    description: "Analisis jarak Euclidean ke titik henti terdekat dan status transit desert (<=400m, <=800m, >800m) per sel H3 populasi di Tangsel + buffer 3 km."
+    columns:
+      - name: h3_index
+        data_tests:
+          - unique
+          - not_null
+      - name: population
+        data_tests:
+          - not_null
+      - name: tier_formal_only
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["walk_400m", "walk_800m", "transit_desert"]
+      - name: tier_formal_plus_osm
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["walk_400m", "walk_800m", "transit_desert"]
+      - name: tier_all_incl_manual
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["walk_400m", "walk_800m", "transit_desert"]

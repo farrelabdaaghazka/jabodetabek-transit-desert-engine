@@ -1,0 +1,59 @@
+route_ref,priority_tier,stop_order,stop_name,lat,lon,data_source,data_status,notes,geocoded_display_name
+D15,high,1,Universitas Pamulang,-6.3461106,106.6914954,manual_secondary,geocoded_osm,Koridor Pamulang-Lebak Bulus,"Universitas Pamulang, Jalan Puspiptek, Perempatan Viktor, Buaran, Serpong, Tangerang Selatan, Banten, 15315, Indonesia"
+D15,high,2,Universitas Terbuka,-6.3416213,106.7590142,manual_secondary,geocoded_osm,,"Universitas Terbuka, Jalan Cabe Raya, Pondok Cabe Udik, Pamulang, Tangerang Selatan, Banten, 15418, Indonesia"
+D15,high,3,Pondok Cabe Golf Club,-6.353945,106.764119,manual_secondary,verified_secondary,,manual_google_maps
+D15,high,4,Jalan Cirendeu Raya,-6.3043817,106.773774,manual_secondary,geocoded_osm,,"Jalan Cirendeu Raya, RW 04, RW 06, Cireundeu, Ciputat Timur, Tangerang Selatan, Banten, 15419, Indonesia"
+D15,high,5,Pusdiklat Batan,-6.293368,106.772,manual_secondary,geocoded_osm,,"Pusdiklat Batan, Jalan Lebak Bulus Raya, RW 02, Lebak Bulus, Cilandak, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 15419, Indonesia"
+D15,high,6,Stasiun MRT Lebak Bulus,-6.2894317,106.7748638,manual_secondary,geocoded_osm,,"Stasiun MRT Lebak Bulus, Jalan Raya Pasar Jumat, RW 07, Lebak Bulus, Cilandak, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12310, Indonesia"
+D01,high,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor Ciputat-Kebayoran Lama,manual_google_maps
+D01,high,2,UIN Syarif Hidayatullah Jakarta,-6.306572,106.755877,manual_secondary,verified_secondary,,manual_google_maps
+D01,high,3,UMJ Cirendeu,-6.297252,106.767325,manual_secondary,verified_secondary,,manual_google_maps
+D01,high,4,Pasar Jumat,-6.2892319,106.7716,manual_secondary,geocoded_osm,,"Jalan Raya Pasar Jumat, RW 02, Lebak Bulus, Cilandak, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12310, Indonesia"
+D01,high,5,Kebayoran Lama,-6.2491277,106.7777818,manual_secondary,geocoded_osm,,"Kebayoran Lama, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, Indonesia"
+D02,high,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor Ciputat-Pondok Labu,manual_google_maps
+D02,high,2,Pasar Jumat,-6.2892319,106.7716,manual_secondary,geocoded_osm,,"Jalan Raya Pasar Jumat, RW 02, Lebak Bulus, Cilandak, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, 12310, Indonesia"
+D02,high,3,Lebak Bulus,-6.3016717,106.779691,manual_secondary,geocoded_osm,,"Lebak Bulus, Cilandak, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, Indonesia"
+D02,high,4,Pondok Labu,-6.3397972,106.761953,manual_secondary,geocoded_osm,,"universitas terbuka pondok cabe, Gang Labu VI, Pondok Cabe Ilir, Pamulang, Tangerang Selatan, Banten, 15418, Indonesia"
+D06,high,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor Ciputat-Jombang/Sudimara,manual_google_maps
+D06,high,2,Jombang,-6.298455,106.7037167,manual_secondary,geocoded_osm,,"Jombang, Ciputat, Tangerang Selatan, Banten, Indonesia"
+D06,high,3,Stasiun Sudimara,-6.2968441,106.7126471,manual_secondary,geocoded_osm,,"Sudimara, Jalan Jombang Raya, Bintaro Jaya, Pondok Aren, Tangerang Selatan, Banten, 15414, Indonesia"
+D12A,high,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor Ciputat-Pasar Modern BSD,manual_google_maps
+D12A,high,2,Serua,-6.317115,106.713673,manual_secondary,verified_secondary,,manual_google_maps
+D12A,high,3,Ciater Raya,-6.3162761,106.6959513,manual_secondary,geocoded_osm,,"Jalan Ciater Permai Raya, Ciater Permai, Maruga, Ciater, Serpong, Tangerang Selatan, Banten, 15317, Indonesia"
+D12A,high,4,Pasar Modern BSD,-6.3053293,106.6858402,manual_secondary,geocoded_osm,,"Pasar Modern, Jalan Letnan Soetopo, Pondok So, BSD City, Serpong, Tangerang Selatan, Banten, 15310, Indonesia"
+D16,high,1,Muncul,-6.3436257,106.6642389,manual_secondary,geocoded_osm,Koridor Muncul-Rawa Buntu-Serpong-BSD,"Muncul, Setu, Tangerang Selatan, Banten, Indonesia"
+D16,high,2,Stasiun Rawa Buntu,-6.314884,106.6761518,manual_secondary,geocoded_osm,,"Rawa Buntu, Jalan Stasiun Rawa Buntu, Rawa Buntu, Serpong, Tangerang Selatan, Banten, 15318, Indonesia"
+D16,high,3,Stasiun Serpong,-6.3201527,106.6655836,manual_secondary,geocoded_osm,,"Serpong, Nomor 1, Gang Arjuna, Cadasmampar, Serpong, Tangerang Selatan, Banten, 15310, Indonesia"
+D16,high,4,BSD City,-6.2746858,106.6579719,manual_secondary,geocoded_osm,,"BSD City, Jalan Pahlawan Seribu, BSD City, Serpong Utara, Tangerang Selatan, Banten, 15332, Indonesia"
+D18,high,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor Ciputat-Ciledug,manual_google_maps
+D18,high,2,Stasiun Pondok Ranji,-6.2766831,106.7446926,manual_secondary,geocoded_osm,,"Pondok Ranji, Gang Haji Sabit, Peladen, Pondok Ranji, Ciputat Timur, Tangerang Selatan, Banten, 15221, Indonesia"
+D18,high,3,Bintaro Jaya,-6.27416,106.7001388,manual_secondary,geocoded_osm,,"Bintaro Jaya, Pondok Aren, Tangerang Selatan, Banten, Indonesia"
+D18,high,4,Ulujami,-6.2657604,106.7501044,manual_secondary,geocoded_osm,,"Jalan Tol Ulujami–Serpong, Kebon Kopi, Pondok Aren, Tangerang Selatan, Banten, 15221, Indonesia"
+D18,high,5,Ciledug,-6.237403,106.703242,manual_secondary,verified_secondary,,manual_google_maps
+D26,high,1,Pamulang,-6.3332997,106.7226721,manual_secondary,geocoded_osm,Koridor Pamulang-Bintaro Plaza,"Pamulang, Tangerang Selatan, Banten, Indonesia"
+D26,high,2,Bambu Apus,-6.3276434,106.7322668,manual_secondary,geocoded_osm,,"Bambu Apus, Pamulang, Tangerang Selatan, Banten, 15415, Indonesia"
+D26,high,3,Serua,-6.317115,106.713673,manual_secondary,verified_secondary,,manual_google_maps
+D26,high,4,Kampung Sawah,-6.2919231,106.7301769,manual_secondary,geocoded_osm,,"Puskesmas Kampung Sawah, Jalan Boulevard UPJ, Bulak Buni, Sawah Lama, Ciputat, Tangerang Selatan, Banten, 15413, Indonesia"
+D26,high,5,Bintaro Plaza,-6.2726845,106.7418676,manual_secondary,geocoded_osm,,"Plaza Bintaro Jaya, 3A, Jalan Bintaro Utama 3A, Sektor 3A, Bonjol, Bintaro Jaya, Pondok Aren, Tangerang Selatan, Banten, 15225, Indonesia"
+S08,high,1,Lebak Bulus,-6.3016717,106.779691,manual_secondary,geocoded_osm,Koridor Lebak Bulus-Bintaro,"Lebak Bulus, Cilandak, Jakarta Selatan, Daerah Khusus Ibukota Jakarta, Indonesia"
+S08,high,2,Bintaro,-6.2737145,106.7476998,manual_secondary,geocoded_osm,,"Bintaro, Jalan Tol Ulujami–Serpong, Bonjol, Kebon Kopi, Pondok Aren, Tangerang Selatan, Banten, 15221, Indonesia"
+D03,secondary,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor internal Ciputat-Bukit/Serua,manual_google_maps
+D03,secondary,2,Bukit / Serua,-6.317115,106.713673,manual_secondary,verified_secondary,,manual_google_maps
+D13,secondary,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor Ciputat-Pamulang-Reni Jaya,manual_google_maps
+D13,secondary,2,Pamulang,-6.3332997,106.7226721,manual_secondary,geocoded_osm,,"Pamulang, Tangerang Selatan, Banten, Indonesia"
+D13,secondary,3,Reni Jaya,-6.3541503,106.7315813,manual_secondary,geocoded_osm,,"Reni Jaya, Pamulang Barat, Pamulang, Tangerang Selatan, Banten, 15147, Indonesia"
+D14,secondary,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor Ciputat-Pamulang-Pondok Benda,manual_google_maps
+D14,secondary,2,Pamulang,-6.3332997,106.7226721,manual_secondary,geocoded_osm,,"Pamulang, Tangerang Selatan, Banten, Indonesia"
+D14,secondary,3,Pondok Benda,-6.3454743,106.7143558,manual_secondary,geocoded_osm,,"Pondok Benda, Pamulang, Tangerang Selatan, Banten, 15416, Indonesia"
+C02,secondary,1,Ciledug,-6.237403,106.703242,manual_secondary,verified_secondary,Koridor Ciledug-Jombang,manual_google_maps
+C02,secondary,2,Jombang,-6.298455,106.7037167,manual_secondary,geocoded_osm,,"Jombang, Ciputat, Tangerang Selatan, Banten, Indonesia"
+C11,secondary,1,Ciledug,-6.237403,106.703242,manual_secondary,verified_secondary,Koridor Ciledug-Pondok Kacang,manual_google_maps
+C11,secondary,2,Pondok Kacang,-6.254263,106.6944426,manual_secondary,geocoded_osm,,"Pondok Kacang Timur, Pondok Aren, Tangerang Selatan, Banten, 15226, Indonesia"
+D10,secondary,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor Ciputat-Pasar Ceger/Pondok Aren,manual_google_maps
+D10,secondary,2,Pasar Ceger / Pondok Aren,-6.2625814,106.7208899,manual_secondary,geocoded_osm,,"Pasar Ceger, Jalan Pondok Aren Raya, Pondok Jengkol, Jurangmangu Barat, Pondok Aren, Tangerang Selatan, Banten, 15223, Indonesia"
+S10,secondary,1,Terminal Ciputat,-6.321476,106.745194,manual_secondary,verified_secondary,Koridor Ciputat-Bintaro,manual_google_maps
+S10,secondary,2,Bintaro,-6.2737145,106.7476998,manual_secondary,geocoded_osm,,"Bintaro, Jalan Tol Ulujami–Serpong, Bonjol, Kebon Kopi, Pondok Aren, Tangerang Selatan, Banten, 15221, Indonesia"
+R03A,secondary,1,Pasar Anyar Tangerang,-6.1756588,106.6354208,manual_secondary,geocoded_osm,Koridor Pasar Anyar-Stasiun Serpong,"Pasar Anyar Tangerang, Jalan Pasar Anyar Utara, Sukaasih, Tangerang, Banten, 15111, Indonesia"
+R03A,secondary,2,Stasiun Serpong,-6.3201527,106.6655836,manual_secondary,geocoded_osm,,"Serpong, Nomor 1, Gang Arjuna, Cadasmampar, Serpong, Tangerang Selatan, Banten, 15310, Indonesia"
+B04,secondary,1,Tangcity Mall,-6.193704,106.634087,manual_secondary,verified_secondary,Koridor Tangcity Mall-Stasiun Rawa Buntu,manual_google_maps
+B04,secondary,2,Stasiun Rawa Buntu,-6.314884,106.6761518,manual_secondary,geocoded_osm,,"Rawa Buntu, Jalan Stasiun Rawa Buntu, Rawa Buntu, Serpong, Tangerang Selatan, Banten, 15318, Indonesia"

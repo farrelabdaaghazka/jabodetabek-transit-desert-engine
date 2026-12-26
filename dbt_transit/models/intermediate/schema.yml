@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_stop_asymmetry
+    description: "Evaluasi ketimpangan headway pagi vs pulang malam pada setiap halte TransJakarta"
+    columns:
+      - name: stop_id
+        tests:
+          - unique
+          - not_null
+      - name: stop_name
+        tests:
+          - not_null
+      - name: headway_asymmetry_penalty_min
+        tests:
+          - not_null

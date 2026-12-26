@@ -1,0 +1,19 @@
+origin_name,kecamatan,distance_km,mode,cash_fare_rp,parking_cost_rp,travel_time_min,wait_time_min,data_status,notes
+Pondok Cabe Ilir,Pamulang,5.5,angkot_transit,8500,0,35,10,indicative,Angkot + TJ/jalan kaki
+Pondok Cabe Ilir,Pamulang,5.5,motor_pribadi,2000,5000,20,0,placeholder,Estimasi bensin ~Rp350/km + parkir; ganti dengan tarif riil
+Pondok Cabe Ilir,Pamulang,5.5,ojol,15000,0,18,5,placeholder,Acuan dasar Zona II; cek surge 3 hari kerja jam 07.00-08.00
+Pamulang Permai,Pamulang,10.0,angkot_transit,10000,0,50,12,indicative,Angkot + transit Lebak Bulus
+Pamulang Permai,Pamulang,10.0,motor_pribadi,3500,5000,32,0,placeholder,Estimasi bensin ~Rp350/km + parkir; ganti dengan tarif riil
+Pamulang Permai,Pamulang,10.0,ojol,27000,0,30,5,placeholder,Acuan dasar Zona II; cek surge 3 hari kerja jam 07.00-08.00
+Cempaka Putih,Ciputat Timur,5.0,angkot_transit,7000,0,28,8,indicative,Akses koridor Jl. Ciputat Raya
+Cempaka Putih,Ciputat Timur,5.0,motor_pribadi,1800,5000,18,0,placeholder,Estimasi bensin ~Rp350/km + parkir; ganti dengan tarif riil
+Cempaka Putih,Ciputat Timur,5.0,ojol,14000,0,16,5,placeholder,Acuan dasar Zona II; cek surge 3 hari kerja jam 07.00-08.00
+Bintaro Jaya Sektor 7,Pondok Aren,9.5,angkot_transit,12000,0,45,10,indicative,KRL/feeder + transit
+Bintaro Jaya Sektor 7,Pondok Aren,9.5,motor_pribadi,3300,5000,28,0,placeholder,Estimasi bensin ~Rp350/km + parkir; ganti dengan tarif riil
+Bintaro Jaya Sektor 7,Pondok Aren,9.5,ojol,26000,0,25,5,placeholder,Acuan dasar Zona II; cek surge 3 hari kerja jam 07.00-08.00
+Rawa Buntu,Serpong,16.5,angkot_transit,15000,0,60,12,indicative,KRL/feeder + transit
+Rawa Buntu,Serpong,16.5,motor_pribadi,5800,5000,45,0,placeholder,Estimasi bensin ~Rp350/km + parkir; ganti dengan tarif riil
+Rawa Buntu,Serpong,16.5,ojol,45000,0,42,6,placeholder,Acuan dasar Zona II; cek surge 3 hari kerja jam 07.00-08.00
+Setu - Muncul,Setu,18.0,angkot_transit,16000,0,70,15,indicative,Koridor Puspiptek
+Setu - Muncul,Setu,18.0,motor_pribadi,6300,5000,50,0,placeholder,Estimasi bensin ~Rp350/km + parkir; ganti dengan tarif riil
+Setu - Muncul,Setu,18.0,ojol,49000,0,48,7,placeholder,Acuan dasar Zona II; cek surge 3 hari kerja jam 07.00-08.00

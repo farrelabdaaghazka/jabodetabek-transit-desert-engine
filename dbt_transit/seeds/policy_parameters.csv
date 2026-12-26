@@ -1,0 +1,13 @@
+parameter_name,value,unit,description
+vot_rp_per_min_low,150,rp_per_minute,Sensitivitas rendah ~30% UMK Tangsel 2026 per menit
+vot_rp_per_min_base,250,rp_per_minute,Asumsi dasar nilai waktu komuter ~50% UMK Tangsel 2026 per menit
+vot_rp_per_min_high,500,rp_per_minute,Sensitivitas tinggi ~100% UMK / segmen pekerja komuter
+wait_time_penalty_multiplier,1.75,multiplier,Bobot penalti waktu tunggu angkutan umum terhadap waktu tempuh
+transfer_penalty_min,7.5,minutes,Penalti perpindahan moda per transfer (setara 5-10 menit waktu tempuh)
+voc_rp_per_km,4500,rp_per_km,Biaya operasional awal armada mikrotrans ICE non-EV (belum termasuk deadhead)
+max_mclp_sites,20,titik_simpul,Batas jumlah titik simpul/stop kandidat untuk optimasi MCLP (bukan jumlah unit armada)
+fare_cap_rp_base,10000,rp_per_trip,Skenario dasar batas tarif integrasi lintas batas (acuan plafon JakLingko)
+fare_cap_rp_high_subsidy,5000,rp_per_trip,Skenario subsidi agresif (perlu hitung tambahan beban PSO APBD)
+capture_rate_low,0.10,ratio,Sensitivitas perpindahan moda rendah (10%) - placeholder sebelum model Logit/MNL
+capture_rate_base,0.20,ratio,Sensitivitas perpindahan moda moderat (20%) - placeholder sebelum model Logit/MNL
+capture_rate_high,0.30,ratio,Sensitivitas perpindahan moda optimistis (30%) - placeholder sebelum model Logit/MNL

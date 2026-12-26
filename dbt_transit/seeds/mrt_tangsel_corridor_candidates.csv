@@ -1,0 +1,6 @@
+node_id,node_name,mode,corridor,corridor_scenario,lat,lon,peak_headway_min,night_headway_min,institutional_boundary,coord_status,source_basis
+MRT_U1,Rencana MRT Pesanggrahan - Bintaro,MRT,Ekstensi Tangsel Utara,1B_utara,-6.2650,106.7520,8,15,DKI_Banten,indicative,Acuan awal Koridor Utara
+MRT_U2,Rencana MRT Bintaro Sektor 7,MRT,Ekstensi Tangsel Utara,1B_utara,-6.2775,106.7215,8,15,Banten_Tangsel,indicative,Simpul komersial Bintaro Jaya
+MRT_U3,Rencana MRT Pondok Aren,MRT,Ekstensi Tangsel Utara,1B_utara,-6.2690,106.7010,8,15,Banten_Tangsel,indicative,Acuan koridor Pondok Aren
+MRT_U4,Rencana MRT Parigi - Graha Raya,MRT,Ekstensi Tangsel Utara,1B_utara,-6.2595,106.6805,8,15,Banten_Tangsel,indicative,Perlu cek jarak antar-stasiun ke U5
+MRT_U5,Rencana MRT BSD Timur,MRT,Ekstensi Tangsel Utara,1B_utara,-6.2990,106.6660,8,15,Banten_Tangsel,indicative,Simpul kawasan BSD City

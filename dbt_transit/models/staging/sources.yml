@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw_transit
+    database: jabodetabek_transit
+    schema: public
+    tables:
+      - name: raw_tj_stops
+      - name: raw_tj_routes
+      - name: raw_tj_trips
+      - name: raw_tj_stop_times
+      - name: raw_tj_frequencies
+      - name: raw_tj_calendar
+      - name: raw_rail_nodes
+      - name: raw_h3_population
+      - name: raw_tangsel_kelurahan
+      - name: raw_osm_informal_routes
+      - name: raw_osm_informal_stops
+      - name: raw_osmnx_walk_calibration
