@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
@@ -12,153 +13,326 @@ SWEEP_CSV = PROCESSED_DIR / "mclp_pareto_sweep.csv"
 STRESS_CSV = PROCESSED_DIR / "policy_bts_stress_test.csv"
 
 PROFILE_ORDER = ["baseline_peak", "moderate_offpeak", "conservative_feeder"]
-PROFILE_NAMES = {
-    "baseline_peak": "Baseline Peak",
-    "moderate_offpeak": "Moderate Off-Peak",
-    "conservative_feeder": "Conservative Feeder",
+PROFILE_LABELS = {
+    "baseline_peak": "Baseline Peak\n(Rp3.500)",
+    "moderate_offpeak": "Moderate Off-Peak\n(Rp3.500)",
+    "conservative_feeder": "Conservative Feeder\n(Rp3.500)",
 }
+
+# Palet selaras referensi visual: slate netral, navy utama, terakota kontras
+NAVY = "#1B365D"
+RUST = "#C25928"
+SLATE_LIGHT = "#94A3B8"
+SLATE_MID = "#64748B"
+INK = "#0F172A"
+GRID = "#E2E8F0"
+SPINE = "#CBD5E1"
+
+plt.rcParams.update(
+    {
+        "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+        "axes.edgecolor": SPINE,
+        "axes.linewidth": 0.8,
+        "axes.labelcolor": INK,
+        "xtick.color": INK,
+        "ytick.color": INK,
+    }
+)
+
+
+def _style_ax(ax, grid_axis: str = "y") -> None:
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(axis=grid_axis, linestyle="-", linewidth=0.6, color=GRID, zorder=0)
+    ax.set_axisbelow(True)
 
 
 def plot_mclp_pareto(sweep_df: pd.DataFrame, out_path: Path) -> None:
-    df = sweep_df.sort_values("p_hubs").reset_index(drop=True)
-    x = df["p_hubs"].astype(str)
+    df = sweep_df.sort_values("p_hubs").reset_index(drop=True).copy()
+    x = np.arange(len(df))
+    x_labels = [f"p={int(p)}" for p in df["p_hubs"]]
+
     pop_k = df["covered_pop"] / 1_000.0
     pct = df["covered_pop_pct_of_desert"]
+    marg_k = pop_k.diff().fillna(pop_k)
+    has_cells = "covered_cells" in df.columns
 
-    fig, ax1 = plt.subplots(figsize=(8.8, 4.9), dpi=220)
+    fig, (ax_cum, ax_marg) = plt.subplots(1, 2, figsize=(12.2, 4.9), dpi=300)
     fig.patch.set_facecolor("white")
 
-    colors = ["#64748B" if int(p) != 15 else "#0F766E" for p in df["p_hubs"]]
-    bars = ax1.bar(x, pop_k, width=0.55, color=colors, label="Populasi tercakup (ribu)")
-    ax1.set_xlabel("Jumlah zona hub prioritas (p)")
-    ax1.set_ylabel("Populasi desert tercakup (ribu jiwa)")
-    ax1.set_ylim(0, max(pop_k) * 1.28)
-    ax1.grid(axis="y", linestyle="--", alpha=0.35)
-    ax1.spines["top"].set_visible(False)
+    # Panel kiri: Bar chart cakupan kumulatif (satu sumbu Y)
+    ax_cum.set_facecolor("white")
+    colors_cum = [NAVY if int(p) == 15 else SLATE_LIGHT for p in df["p_hubs"]]
+    bars_cum = ax_cum.bar(
+        x, pop_k, width=0.58, color=colors_cum, edgecolor="none", zorder=3
+    )
 
-    for idx, (bar, val, p_val) in enumerate(zip(bars, pop_k, pct)):
-        p_num = int(df.loc[idx, "p_hubs"])
-        if p_num == 15:
-            label = f"{val:.0f}k ({p_val:.1f}%)"
-            weight = "bold"
-            color = "#0F766E"
-            y_offset = 18
-        else:
-            label = f"{val:.0f}k"
-            weight = "normal"
-            color = "#0F172A"
-            y_offset = 8
-
-        ax1.text(
+    for i, (bar, val, p_val) in enumerate(zip(bars_cum, pop_k, pct)):
+        is_p15 = int(df.loc[i, "p_hubs"]) == 15
+        cell_txt = f"\n{int(df.loc[i, 'covered_cells'])} sel" if has_cells else ""
+        ax_cum.text(
             bar.get_x() + bar.get_width() / 2,
-            val + y_offset,
-            label,
+            val + max(pop_k) * 0.02,
+            f"{val:.0f}k ({p_val:.1f}%){cell_txt}",
             ha="center",
             va="bottom",
-            fontsize=8.5,
-            fontweight=weight,
-            color=color,
+            fontsize=8.0,
+            fontweight="bold" if is_p15 else "normal",
+            color=NAVY if is_p15 else INK,
         )
 
-    ax2 = ax1.twinx()
-    ax2.plot(
-        x, pct, color="#D97706", marker="o", linewidth=2.0, label="% desert tercakup"
+    ax_cum.set_xticks(x)
+    ax_cum.set_xticklabels(x_labels, fontsize=9.0)
+    ax_cum.set_ylabel("Populasi Tercakup (ribu jiwa)", fontsize=9.5, fontweight="bold")
+    ax_cum.set_ylim(0, max(pop_k) * 1.24)
+    ax_cum.set_title(
+        "Cakupan Kumulatif (dari 209 Sel Desert)",
+        fontsize=10.5,
+        fontweight="bold",
+        pad=10,
     )
-    ax2.set_ylabel("% populasi desert tercakup")
-    ax2.set_ylim(0, max(pct) * 1.35)
-    ax2.spines["top"].set_visible(False)
+    _style_ax(ax_cum, "y")
+
+    # Panel kanan: Line + marker untuk marginal gain per +5 hub
+    ax_marg.set_facecolor("white")
+    ax_marg.plot(
+        x, marg_k, color=RUST, marker="o", markersize=6.5, linewidth=2.2, zorder=3
+    )
 
     p15_idx = df.index[df["p_hubs"] == 15].tolist()
     if p15_idx:
-        ax1.axvline(
-            x=p15_idx[0], color="#0F766E", linestyle=":", linewidth=1.1, alpha=0.65
+        idx15 = p15_idx[0]
+        ax_marg.scatter(
+            [x[idx15]],
+            [marg_k.iloc[idx15]],
+            s=190,
+            facecolors="none",
+            edgecolors=INK,
+            linewidths=1.8,
+            zorder=4,
+            label="Baseline terpilih (p = 15)",
+        )
+        ax_marg.legend(
+            loc="upper right",
+            frameon=True,
+            facecolor="white",
+            edgecolor=GRID,
+            fontsize=8.2,
         )
 
-    ax1.set_title(
-        "Kurva Pareto MCLP — Residual Transit Desert Tangsel (209 sel)", pad=28
-    )
-    h1, l1 = ax1.get_legend_handles_labels()
-    h2, l2 = ax2.get_legend_handles_labels()
-    ax1.legend(
-        h1 + h2,
-        l1 + l2,
-        loc="upper center",
-        bbox_to_anchor=(0.5, 1.12),
-        ncol=2,
-        frameon=False,
-    )
+    for i, val in enumerate(marg_k):
+        is_p15 = int(df.loc[i, "p_hubs"]) == 15
+        prefix = "" if i == 0 else "+"
+        ax_marg.annotate(
+            f"{prefix}{val:.1f}k",
+            xy=(x[i], val),
+            xytext=(0, 11),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=8.2,
+            fontweight="bold" if is_p15 else "normal",
+            color=RUST if is_p15 else INK,
+        )
 
+    ax_marg.set_xticks(x)
+    ax_marg.set_xticklabels(x_labels, fontsize=9.0)
+    ax_marg.set_ylabel(
+        "Tambahan Populasi / +5 Hub (ribu jiwa)", fontsize=9.5, fontweight="bold"
+    )
+    ax_marg.set_ylim(0, max(marg_k) * 1.24)
+    ax_marg.set_title(
+        "Marginal Gain per +5 Hub (Diminishing Returns)",
+        fontsize=10.5,
+        fontweight="bold",
+        pad=10,
+    )
+    _style_ax(ax_marg, "y")
+
+    fig.suptitle(
+        "Optimasi Penempatan Feeder Hub (MCLP) — Residual Transit Desert Tangerang Selatan",
+        fontsize=11.8,
+        fontweight="bold",
+        y=1.02,
+        color=INK,
+    )
     fig.tight_layout()
-    fig.savefig(out_path, dpi=220, bbox_inches="tight", facecolor="white")
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
 def plot_bts_stress(stress_df: pd.DataFrame, out_path: Path) -> None:
-    sub = stress_df[
+    sub_paid = stress_df[
         (stress_df["p_hubs"] == 15)
         & (stress_df["fare_cap_rp"] == 3_500)
         & (stress_df["base_capture_pct"] == 5.0)
         & (stress_df["stress_profile"].isin(PROFILE_ORDER))
     ].copy()
-
-    sub["stress_profile"] = pd.Categorical(
-        sub["stress_profile"], categories=PROFILE_ORDER, ordered=True
+    sub_paid["stress_profile"] = pd.Categorical(
+        sub_paid["stress_profile"], categories=PROFILE_ORDER, ordered=True
     )
-    sub = sub.sort_values("stress_profile").reset_index(drop=True)
+    sub_paid = sub_paid.sort_values("stress_profile").reset_index(drop=True)
 
-    x = list(range(len(sub)))
-    labels = [
-        f"{PROFILE_NAMES[p]}\n({int(u)} unit)"
-        for p, u in zip(sub["stress_profile"], sub["fleet_units"])
-    ]
-    farebox = sub["annual_farebox_bn_rp"].to_numpy()
-    subsidy = sub["annual_subsidy_bn_rp"].to_numpy()
-    opex = farebox + subsidy
-    fbr = sub["farebox_recovery_pct"].to_numpy()
+    sub_free = stress_df[
+        (stress_df["p_hubs"] == 15)
+        & (stress_df["fare_cap_rp"] == 0)
+        & (stress_df["base_capture_pct"] == 5.0)
+        & (stress_df["stress_profile"] == "baseline_peak")
+    ].copy()
 
-    fig, (ax_left, ax_right) = plt.subplots(1, 2, figsize=(10.6, 4.7), dpi=220)
-    fig.patch.set_facecolor("white")
-
-    ax_left.bar(x, farebox, width=0.52, color="#2563EB", label="Farebox")
-    ax_left.bar(
-        x, subsidy, width=0.52, bottom=farebox, color="#F97316", label="Subsidi BTS"
-    )
-    for i, tot in enumerate(opex):
-        ax_left.text(
-            i,
-            tot + 1.8,
-            f"Rp{tot:.1f} Miliar",
-            ha="center",
-            va="bottom",
-            fontsize=8.2,
-            color="#0F172A",
+    rows = []
+    for _, r in sub_paid.iterrows():
+        rows.append(
+            {
+                "label": f"{PROFILE_LABELS[r['stress_profile']]}\n{int(r['fleet_units'])} unit",
+                "short_label": f"{PROFILE_LABELS[r['stress_profile']].splitlines()[0]}\n({int(r['fleet_units'])} unit)",
+                "farebox": float(r["annual_farebox_bn_rp"]),
+                "subsidy": float(r["annual_subsidy_bn_rp"]),
+                "opex": float(r["annual_farebox_bn_rp"] + r["annual_subsidy_bn_rp"]),
+                "fbr": float(r["farebox_recovery_pct"]),
+                "sub_per_pax": float(r["subsidy_per_boarding_rp"]),
+            }
+        )
+    if not sub_free.empty:
+        rf = sub_free.iloc[0]
+        rows.append(
+            {
+                "label": f"Gratis (Upper Bound)\n{int(rf['fleet_units'])} unit",
+                "short_label": f"Gratis (Upper Bound)\n({int(rf['fleet_units'])} unit)",
+                "farebox": float(rf["annual_farebox_bn_rp"]),
+                "subsidy": float(rf["annual_subsidy_bn_rp"]),
+                "opex": float(rf["annual_farebox_bn_rp"] + rf["annual_subsidy_bn_rp"]),
+                "fbr": float(rf["farebox_recovery_pct"]),
+                "sub_per_pax": float(rf["subsidy_per_boarding_rp"]),
+            }
         )
 
-    ax_left.set_xticks(x)
-    ax_left.set_xticklabels(labels, fontsize=8.5)
-    ax_left.set_ylabel("Miliar Rp / tahun")
-    ax_left.set_ylim(0, max(opex) * 1.18)
-    ax_left.grid(axis="y", linestyle="--", alpha=0.35)
-    ax_left.spines["top"].set_visible(False)
-    ax_left.spines["right"].set_visible(False)
-    ax_left.set_title("OpEx vs Farebox & Subsidi (p=15, Rp3.500)")
-    ax_left.legend(loc="upper left", fontsize=8.5, frameon=True)
+    pdf = pd.DataFrame(rows)
+    x = np.arange(len(pdf))
 
-    ax_right.plot(x, fbr, color="#0D9488", marker="s", linewidth=2.2)
-    for i, val in enumerate(fbr):
-        ax_right.text(i, val + 3.0, f"{val:.1f}%", ha="center", fontsize=9)
+    fig, (ax_cost, ax_pax) = plt.subplots(1, 2, figsize=(13.4, 5.0), dpi=300)
+    fig.patch.set_facecolor("white")
 
-    ax_right.set_xticks(x)
-    ax_right.set_xticklabels(labels, fontsize=8.5)
-    ax_right.set_ylabel("Farebox recovery (%)")
-    ax_right.set_ylim(0, 118)
-    ax_right.grid(axis="y", linestyle="--", alpha=0.35)
-    ax_right.spines["top"].set_visible(False)
-    ax_right.spines["right"].set_visible(False)
-    ax_right.set_title("Sensitivitas Farebox Recovery")
+    # Panel kiri: Stacked bar OpEx = Farebox + Subsidi BTS
+    ax_cost.set_facecolor("white")
+    ax_cost.bar(
+        x,
+        pdf["farebox"],
+        width=0.56,
+        color=NAVY,
+        label="Farebox (pendapatan tiket)",
+        zorder=3,
+    )
+    ax_cost.bar(
+        x,
+        pdf["subsidy"],
+        width=0.56,
+        bottom=pdf["farebox"],
+        color=RUST,
+        label="Subsidi BTS (beban APBD)",
+        zorder=3,
+    )
 
-    fig.tight_layout()
-    fig.savefig(out_path, dpi=220, bbox_inches="tight", facecolor="white")
+    for i, r in pdf.iterrows():
+        if r["farebox"] >= 14:
+            ax_cost.text(
+                i,
+                r["farebox"] / 2,
+                f"Rp{r['farebox']:.1f}M",
+                ha="center",
+                va="center",
+                color="white",
+                fontsize=8.0,
+                fontweight="bold",
+                zorder=4,
+            )
+        if r["subsidy"] >= 10:
+            ax_cost.text(
+                i,
+                r["farebox"] + r["subsidy"] / 2,
+                f"Sub\nRp{r['subsidy']:.1f}M",
+                ha="center",
+                va="center",
+                color="white",
+                fontsize=7.8,
+                fontweight="bold",
+                zorder=4,
+            )
+        ax_cost.text(
+            i,
+            r["opex"] + 1.8,
+            f"OpEx {r['opex']:.1f}M",
+            ha="center",
+            va="bottom",
+            color=INK,
+            fontsize=8.1,
+            fontweight="bold",
+        )
+
+    ax_cost.set_xticks(x)
+    ax_cost.set_xticklabels(pdf["label"], fontsize=8.0)
+    ax_cost.set_ylabel(
+        "Miliar Rp / tahun (M = Miliar)", fontsize=9.5, fontweight="bold"
+    )
+    ax_cost.set_ylim(0, pdf["opex"].max() * 1.18)
+    ax_cost.set_title(
+        "Komposisi Biaya Tahunan: Farebox vs Subsidi BTS",
+        fontsize=10.5,
+        fontweight="bold",
+        pad=10,
+    )
+    ax_cost.legend(
+        loc="upper left", frameon=True, facecolor="white", edgecolor=GRID, fontsize=8.1
+    )
+    _style_ax(ax_cost, "y")
+
+    # Panel kanan: Horizontal lollipop untuk Subsidi per Boarding + FBR
+    ax_pax.set_facecolor("white")
+    y = np.arange(len(pdf))
+    dot_colors = [SLATE_MID, NAVY, RUST, SLATE_LIGHT][: len(pdf)]
+
+    ax_pax.hlines(
+        y=y, xmin=0, xmax=pdf["sub_per_pax"], color=SPINE, linewidth=2.2, zorder=2
+    )
+    ax_pax.scatter(
+        pdf["sub_per_pax"], y, color=dot_colors, s=110, zorder=3, clip_on=False
+    )
+
+    max_sub = pdf["sub_per_pax"].max()
+    for i, r in pdf.iterrows():
+        ax_pax.text(
+            r["sub_per_pax"] + max_sub * 0.04,
+            i,
+            f"Rp{r['sub_per_pax']:,.0f}  (FBR {r['fbr']:.1f}%)",
+            ha="left",
+            va="center",
+            fontsize=8.3,
+            fontweight="bold" if i in (1, 2) else "normal",
+            color=INK,
+        )
+
+    ax_pax.set_yticks(y)
+    ax_pax.set_yticklabels(pdf["short_label"], fontsize=8.4)
+    ax_pax.invert_yaxis()
+    ax_pax.set_xlabel("Subsidi per Boarding (Rp)", fontsize=9.5, fontweight="bold")
+    ax_pax.set_xlim(0, max_sub * 1.48)
+    ax_pax.set_title(
+        "Subsidi per Penumpang & Farebox Recovery (FBR)",
+        fontsize=10.5,
+        fontweight="bold",
+        pad=10,
+    )
+    _style_ax(ax_pax, "x")
+
+    fig.suptitle(
+        "Stress-Test Fiskal BTS Feeder (p = 15 Hub, Capture Rate 5%, 330 Hari Ekuivalen)",
+        fontsize=11.8,
+        fontweight="bold",
+        y=1.02,
+        color=INK,
+    )
+    fig.tight_layout(w_pad=3.2)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 

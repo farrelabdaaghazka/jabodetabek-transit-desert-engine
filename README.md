@@ -90,4 +90,3 @@ python src/analysis/plot_pipeline_summary.py
 - **Motorized Cost Scope:** Motor Pribadi GC reflects perceived out-of-pocket costs and excludes depreciation, STNK/tax, and insurance.
 - **Supply-Side Stress Equilibrium:** `moderate_offpeak` and `conservative_feeder` hold baseline farebox constant while stressing fleet floors, off-peak load factors, and deadhead distances rather than re-solving joint fare-demand equilibrium.
 - **Service Zones vs. Stops:** Selected H3 centroids denote priority feeder zones and require field right-of-way and headway validation before stop placement.
-```
