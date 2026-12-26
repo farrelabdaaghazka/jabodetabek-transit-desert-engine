@@ -12,3 +12,6 @@ __pycache__/
 dbt_transit/target/
 dbt_transit/dbt_packages/
 dbt_transit/logs/
+
+cache/
+logs/
