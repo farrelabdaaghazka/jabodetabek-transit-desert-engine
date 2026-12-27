@@ -182,38 +182,47 @@ def plot_bts_stress(stress_df: pd.DataFrame, out_path: Path) -> None:
 
     rows = []
     for _, r in sub_paid.iterrows():
+        sub_pax = float(r["subsidy_per_boarding_rp"])
+        fare_pax = float(r["fare_cap_rp"])
         rows.append(
             {
                 "label": f"{PROFILE_LABELS[r['stress_profile']]}\n{int(r['fleet_units'])} unit",
                 "short_label": f"{PROFILE_LABELS[r['stress_profile']].splitlines()[0]}\n({int(r['fleet_units'])} unit)",
+                "fleet": int(r["fleet_units"]),
                 "farebox": float(r["annual_farebox_bn_rp"]),
                 "subsidy": float(r["annual_subsidy_bn_rp"]),
                 "opex": float(r["annual_farebox_bn_rp"] + r["annual_subsidy_bn_rp"]),
                 "fbr": float(r["farebox_recovery_pct"]),
-                "sub_per_pax": float(r["subsidy_per_boarding_rp"]),
+                "fare_per_pax": fare_pax,
+                "sub_per_pax": sub_pax,
+                "total_per_pax": fare_pax + sub_pax,
             }
         )
     if not sub_free.empty:
         rf = sub_free.iloc[0]
+        sub_pax = float(rf["subsidy_per_boarding_rp"])
         rows.append(
             {
-                "label": f"Gratis (Upper Bound)\n{int(rf['fleet_units'])} unit",
-                "short_label": f"Gratis (Upper Bound)\n({int(rf['fleet_units'])} unit)",
+                "label": f"Gratis (Peak-Only)\n{int(rf['fleet_units'])} unit",
+                "short_label": f"Gratis (Peak-Only)\n({int(rf['fleet_units'])} unit)",
+                "fleet": int(rf["fleet_units"]),
                 "farebox": float(rf["annual_farebox_bn_rp"]),
                 "subsidy": float(rf["annual_subsidy_bn_rp"]),
                 "opex": float(rf["annual_farebox_bn_rp"] + rf["annual_subsidy_bn_rp"]),
                 "fbr": float(rf["farebox_recovery_pct"]),
-                "sub_per_pax": float(rf["subsidy_per_boarding_rp"]),
+                "fare_per_pax": 0.0,
+                "sub_per_pax": sub_pax,
+                "total_per_pax": sub_pax,
             }
         )
 
     pdf = pd.DataFrame(rows)
     x = np.arange(len(pdf))
 
-    fig, (ax_cost, ax_pax) = plt.subplots(1, 2, figsize=(13.4, 5.0), dpi=300)
+    fig, (ax_cost, ax_pax) = plt.subplots(1, 2, figsize=(13.6, 5.1), dpi=300)
     fig.patch.set_facecolor("white")
 
-    # Panel kiri: Stacked bar OpEx = Farebox + Subsidi BTS
+    # Panel kiri: Stacked bar OpEx tahunan = Farebox + Subsidi BTS
     ax_cost.set_facecolor("white")
     ax_cost.bar(
         x,
@@ -286,41 +295,81 @@ def plot_bts_stress(stress_df: pd.DataFrame, out_path: Path) -> None:
     )
     _style_ax(ax_cost, "y")
 
-    # Panel kanan: Horizontal lollipop untuk Subsidi per Boarding + FBR
+    # Panel kanan: Stacked horizontal bar Biaya per Boarding (Tiket vs Subsidi)
     ax_pax.set_facecolor("white")
     y = np.arange(len(pdf))
-    dot_colors = [SLATE_MID, NAVY, RUST, SLATE_LIGHT][: len(pdf)]
 
-    ax_pax.hlines(
-        y=y, xmin=0, xmax=pdf["sub_per_pax"], color=SPINE, linewidth=2.2, zorder=2
+    ax_pax.barh(
+        y,
+        pdf["fare_per_pax"],
+        height=0.52,
+        color=NAVY,
+        label="Tiket penumpang",
+        zorder=3,
     )
-    ax_pax.scatter(
-        pdf["sub_per_pax"], y, color=dot_colors, s=110, zorder=3, clip_on=False
+    ax_pax.barh(
+        y,
+        pdf["sub_per_pax"],
+        left=pdf["fare_per_pax"],
+        height=0.52,
+        color=RUST,
+        label="Subsidi BTS",
+        zorder=3,
     )
 
-    max_sub = pdf["sub_per_pax"].max()
+    # Garis acuan tipis di tarif Rp3.500
+    ax_pax.axvline(3_500, color=SLATE_LIGHT, linestyle="--", linewidth=1.0, zorder=2)
+
+    max_total = pdf["total_per_pax"].max()
     for i, r in pdf.iterrows():
+        if r["fare_per_pax"] >= 1_500:
+            ax_pax.text(
+                r["fare_per_pax"] / 2,
+                i,
+                f"Rp{r['fare_per_pax']:,.0f}",
+                ha="center",
+                va="center",
+                color="white",
+                fontsize=7.8,
+                fontweight="bold",
+                zorder=4,
+            )
+        if r["sub_per_pax"] >= 1_200:
+            ax_pax.text(
+                r["fare_per_pax"] + r["sub_per_pax"] / 2,
+                i,
+                f"Sub\nRp{r['sub_per_pax']:,.0f}",
+                ha="center",
+                va="center",
+                color="white",
+                fontsize=7.3,
+                fontweight="bold",
+                zorder=4,
+            )
         ax_pax.text(
-            r["sub_per_pax"] + max_sub * 0.04,
+            r["total_per_pax"] + max_total * 0.025,
             i,
-            f"Rp{r['sub_per_pax']:,.0f}  (FBR {r['fbr']:.1f}%)",
+            f"Total Rp{r['total_per_pax']:,.0f}\n(FBR {r['fbr']:.1f}%)",
             ha="left",
             va="center",
-            fontsize=8.3,
-            fontweight="bold" if i in (1, 2) else "normal",
             color=INK,
+            fontsize=7.9,
+            fontweight="bold" if i in (1, 2) else "normal",
         )
 
     ax_pax.set_yticks(y)
-    ax_pax.set_yticklabels(pdf["short_label"], fontsize=8.4)
+    ax_pax.set_yticklabels(pdf["short_label"], fontsize=8.3)
     ax_pax.invert_yaxis()
-    ax_pax.set_xlabel("Subsidi per Boarding (Rp)", fontsize=9.5, fontweight="bold")
-    ax_pax.set_xlim(0, max_sub * 1.48)
+    ax_pax.set_xlabel("Biaya per Boarding (Rp)", fontsize=9.5, fontweight="bold")
+    ax_pax.set_xlim(0, max_total * 1.40)
     ax_pax.set_title(
-        "Subsidi per Penumpang & Farebox Recovery (FBR)",
+        "Biaya per Penumpang: Tiket vs Subsidi BTS",
         fontsize=10.5,
         fontweight="bold",
         pad=10,
+    )
+    ax_pax.legend(
+        loc="lower right", frameon=True, facecolor="white", edgecolor=GRID, fontsize=8.1
     )
     _style_ax(ax_pax, "x")
 
